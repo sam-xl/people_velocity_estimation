@@ -1,0 +1,5 @@
+# The tests load cv_bridge, which is built against the distribution's numpy 1.x;
+# this bound also makes pip pick a scipy that runs on numpy 1.x.
+numpy<2
+PyYAML
+scipy

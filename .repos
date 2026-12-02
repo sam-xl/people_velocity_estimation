@@ -12,6 +12,13 @@ repositories:
     url: https://github.com/sam-xl/risk-awareness-module.git
     version: velocity_estimator
 
+  # Builds the virtualenv holding the tests' pip requirements
+  # and the pytest plugin that puts the virtualenv on the tests' path.
+  ament_virtualenv:
+    type: git
+    url: https://github.com/sam-xl/ament_virtualenv.git
+    version: 972b11c2f5e75323b3074ee01398796e376dc48d  # master at 24-11-2026
+
   # Test fixtures, and the topic helpers the node tests use.
   ros2_test_utils:
     type: git

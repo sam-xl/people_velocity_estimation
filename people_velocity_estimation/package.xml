@@ -40,13 +40,17 @@
   <exec_depend>tf2_ros_py</exec_depend>
 
   <test_depend>ament_cmake_ros</test_depend>
+  <test_depend>ament_cmake_virtualenv</test_depend>
+  <test_depend>ament_index_python</test_depend>
+  <test_depend>ament_virtualenv_pytest</test_depend>
   <test_depend>launch_pytest</test_depend>
-  <test_depend>python3-numpy</test_depend>
   <test_depend>python3-pytest</test_depend>
+  <test_depend>rcl_interfaces</test_depend>
   <test_depend>ros2_test_utils</test_depend>
   <test_depend>std_msgs</test_depend>
 
   <export>
+    <pip_requirements>requirements.txt</pip_requirements>
     <build_type>ament_cmake</build_type>
   </export>
 </package>

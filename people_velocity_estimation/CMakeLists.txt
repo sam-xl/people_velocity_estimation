@@ -83,6 +83,8 @@ install(PROGRAMS scripts/bag_camera_shim.py scripts/dummy_tf.py DESTINATION lib/
 install(DIRECTORY launch config DESTINATION share/${PROJECT_NAME}/)
 
 if(BUILD_TESTING)
+  find_package(ament_cmake_virtualenv REQUIRED)
+  ament_generate_virtualenv()
   add_subdirectory(test)
 endif()
 

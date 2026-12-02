@@ -260,8 +260,7 @@ def test_frame_without_detections_publishes_an_empty_people(run):
 # frame comes out as ``published``: None when the node drops it, [] when it publishes
 # nobody. A drop shows up as the warning ``logged`` on /rosout, so the test need not
 # wait out FRAME_TIMEOUT_S to see it. A broken setup gets fixed by ``repair`` before
-# the normal frame; a broken frame needs no repair, since the normal frame is sent
-# without its options.
+# the normal frame is sent.
 @pytest.mark.parametrize(
     ("people_estimation", "setup", "frame_options", "published", "logged", "repair"),
     [
@@ -289,6 +288,7 @@ def test_frame_without_detections_publishes_an_empty_people(run):
             {"encoding": "bgr8"},
             None,
             "Unsupported depth encoding",
+            # No need to repair the broken frame: the normal frame is sent without these options
             None,
             id="unsupported_encoding",
         ),

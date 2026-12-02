@@ -1,5 +1,5 @@
 """
-Check the shipped launch file and parameter file against the node's interface.
+Check the launch file and parameter file against the node's interface.
 
 The node silently ignores a parameter file keyed on the wrong node name, and any
 key it does not declare. The file is read here under the node's name, and every
@@ -31,11 +31,11 @@ PUBLICATIONS = {"people_topic": "people_msgs/msg/People"}
 
 
 @launch_pytest.fixture
-def shipped_launch_file(node_absent):
+def launch_file(node_absent):
     """
-    Include the shipped launch file with ``debug:=true``.
+    Include the launch file with ``debug:=true``.
 
-    No config argument, so it applies the shipped file from its default.
+    No config argument, so it applies the file from its default.
     """
     launch_file = IncludeLaunchDescription(
         AnyLaunchDescriptionSource(f"{SHARE}/launch/people_estimation.launch"),
@@ -44,7 +44,7 @@ def shipped_launch_file(node_absent):
     return LaunchDescription([launch_file, ReadyToTest()])
 
 
-@pytest.mark.launch(fixture=shipped_launch_file)
+@pytest.mark.launch(fixture=launch_file)
 def test_launched_node_applies_the_parameter_file(test_node):
     parameters = AsyncParameterClient(test_node, NODE)
     assert parameters.wait_for_services(timeout_sec=TIMEOUT_S)
